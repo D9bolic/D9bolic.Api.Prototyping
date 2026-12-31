@@ -5,6 +5,19 @@
         <LangVersion>latest</LangVersion>
         <!-- IDE0060 pre-dates the Scope hygiene sweep; suppress until Generator.API.CRUD is addressed separately -->
         <NoWarn>$(NoWarn);IDE0060</NoWarn>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <IncludeSymbols>false</IncludeSymbols>
+        <PackageId>D9bolic.Generator.API.CRUD</PackageId>
+        <Authors>D9bolic</Authors>
+        <Description>Roslyn source generator that scaffolds CRUD APIs (entities, repositories, controllers and clients) from a declarative model definition.</Description>
+        <Version>0.0.1</Version>
+        <RepositoryUrl>https://github.com/D9bolic/D9bolic.Api.Prototyping.git</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <PackageOutputPath>..\..\artifacts</PackageOutputPath>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);_AddAnalyzersToOutput</TargetsForTfmSpecificContentInPackage>
+        <PackageReleaseNotes>Initial release. Source generator scaffolding entities, repositories, services, controllers and clients from [Table]-annotated model definitions.</PackageReleaseNotes>
     </PropertyGroup>
 
     <ItemGroup>
@@ -61,4 +74,32 @@
             <TargetPathWithTargetPlatformMoniker Include="$(PKGSystem_Text_Json)\lib\netstandard2.0\System.Text.Json.dll" IncludeRuntimeDependency="false" />
         </ItemGroup>
     </Target>
+
+    <!-- Pack the generator and its dependencies into analyzers/dotnet/cs so a consumer
+         only needs a single PackageReference on this package. -->
+    <Target Name="_AddAnalyzersToOutput">
+        <ItemGroup>
+            <TfmSpecificPackageFile Include="$(OutputPath)\D9bolic.Generator.API.CRUD.dll" PackagePath="analyzers/dotnet/cs" Pack="true" Visible="false" />
+        </ItemGroup>
+    </Target>
+
+    <ItemGroup>
+        <None Include="$(PKGMicrosoft_Extensions_Primitives)\lib\netstandard2.0\Microsoft.Extensions.Primitives.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGMicrosoft_Bcl_AsyncInterfaces)\lib\netstandard2.0\Microsoft.Bcl.AsyncInterfaces.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGSystem_Text_Encodings_Web)\lib\netstandard2.0\System.Text.Encodings.Web.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGMicrosoft_Extensions_FileProviders_Abstractions)\lib\netstandard2.0\Microsoft.Extensions.FileProviders.Abstractions.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGTimeZoneConverter)\lib\netstandard2.0\TimeZoneConverter.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGParlot)\lib\netstandard2.0\Parlot.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGHumanizer_Core)\lib\netstandard1.0\Humanizer.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGFluid_Core)\lib\netstandard2.0\Fluid.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGNamotion_Reflection)\lib\netstandard2.0\Namotion.Reflection.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGNewtonsoft_Json)\lib\netstandard2.0\Newtonsoft.Json.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGNJsonSchema_CodeGeneration_CSharp)\lib\netstandard2.0\NJsonSchema.CodeGeneration.CSharp.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGNJsonSchema_CodeGeneration)\lib\netstandard2.0\NJsonSchema.CodeGeneration.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGNJsonSchema)\lib\netstandard2.0\NJsonSchema.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGNSwag_Core)\lib\netstandard2.0\NSwag.Core.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGNSwag_CodeGeneration)\lib\netstandard2.0\NSwag.CodeGeneration.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGNSwag_CodeGeneration_CSharp)\lib\netstandard2.0\NSwag.CodeGeneration.CSharp.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(PKGSystem_Text_Json)\lib\netstandard2.0\System.Text.Json.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    </ItemGroup>
 </Project>

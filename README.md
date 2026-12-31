@@ -1,5 +1,7 @@
 # Api.Prototyping
 
+[![Build & Pack](https://github.com/D9bolic/D9bolic.Api.Prototyping/actions/workflows/build.yml/badge.svg)](https://github.com/D9bolic/D9bolic.Api.Prototyping/actions/workflows/build.yml)
+
 **Prototype accelerators: source generators that erase CRUD boilerplate and typed configuration from a single annotation.**
 
 Two Roslyn generators that remove the hand-written plumbing every small API would otherwise carry:

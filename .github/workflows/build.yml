@@ -1,0 +1,33 @@
+name: Build & Pack
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore Api.Prototyping.sln
+
+      - name: Build & pack
+        run: dotnet build Api.Prototyping.sln -c Release --no-restore /p:SkipServiceCommands=true
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: d9bolic-packages
+          path: artifacts/*.nupkg
+          if-no-files-found: error

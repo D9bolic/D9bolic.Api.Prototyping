@@ -4,10 +4,23 @@
         <TargetFramework>netstandard2.0</TargetFramework>
         <LangVersion>latest</LangVersion>
         <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
-        <!-- This generator uses runtime plugin discovery via Assembly.Load — not pure-data
+        <!-- This generator uses runtime plugin discovery via Assembly.Load - not pure-data
              incremental-friendly, but correctness is unchanged after the IIncrementalGenerator
              rewrite. EnforceExtendedAnalyzerRules would flag Assembly.Load (RS1035), so leave it off. -->
         <NoWarn>$(NoWarn);RS1036;IDE0044</NoWarn>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <IncludeSymbols>false</IncludeSymbols>
+        <PackageId>D9bolic.Generator.Configuration</PackageId>
+        <Authors>D9bolic</Authors>
+        <Description>Roslyn source generator that materialises configuration-driven scaffolding from a declarative configuration model.</Description>
+        <Version>0.0.1</Version>
+        <RepositoryUrl>https://github.com/D9bolic/D9bolic.Api.Prototyping.git</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <PackageOutputPath>..\..\artifacts</PackageOutputPath>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);_AddAnalyzersToOutput</TargetsForTfmSpecificContentInPackage>
+        <PackageReleaseNotes>Initial release. Source generator materialising typed configuration classes from annotated interfaces bound to appsettings / environment variables.</PackageReleaseNotes>
     </PropertyGroup>
 
     <ItemGroup>
@@ -31,6 +44,14 @@
                  4.6.3/netstandard2.0 conflicts with System.Runtime 10.0 (both define ValueTask)
                  when this analyzer project is consumed by net10.0 Blazor WASM projects. -->
             <TargetPathWithTargetPlatformMoniker Remove="@(TargetPathWithTargetPlatformMoniker)" Condition="$([System.String]::Copy('%(NuGetPackageId)').Contains('System.Threading.Tasks.Extensions'))" />
+        </ItemGroup>
+    </Target>
+
+    <!-- Pack the generator into analyzers/dotnet/cs; Roslyn dependencies are supplied by
+         the consuming project. -->
+    <Target Name="_AddAnalyzersToOutput">
+        <ItemGroup>
+            <TfmSpecificPackageFile Include="$(OutputPath)\D9bolic.Generator.Configuration.dll" PackagePath="analyzers/dotnet/cs" Pack="true" Visible="false" />
         </ItemGroup>
     </Target>
 </Project>
