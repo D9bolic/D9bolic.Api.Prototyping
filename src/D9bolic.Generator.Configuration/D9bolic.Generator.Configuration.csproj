@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+        <!-- This generator uses runtime plugin discovery via Assembly.Load — not pure-data
+             incremental-friendly, but correctness is unchanged after the IIncrementalGenerator
+             rewrite. EnforceExtendedAnalyzerRules would flag Assembly.Load (RS1035), so leave it off. -->
+        <NoWarn>$(NoWarn);RS1036;IDE0044</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Bcl.AsyncInterfaces"  />
+        <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" >
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp"  />
+    </ItemGroup>
+
+    <PropertyGroup>
+        <GetTargetPathDependsOn>$(GetTargetPathDependsOn);GetDependencyTargetPaths</GetTargetPathDependsOn>
+    </PropertyGroup>
+
+    <Target Name="GetDependencyTargetPaths" AfterTargets="ResolvePackageDependenciesForBuild">
+        <ItemGroup>
+            <TargetPathWithTargetPlatformMoniker Include="@(ResolvedCompileFileDefinitions)" IncludeRuntimeDependency="false" />
+            <!-- Remove framework-provided assemblies from the exported set to prevent them from
+                 conflicting with the consuming project's runtime. System.Threading.Tasks.Extensions
+                 4.6.3/netstandard2.0 conflicts with System.Runtime 10.0 (both define ValueTask)
+                 when this analyzer project is consumed by net10.0 Blazor WASM projects. -->
+            <TargetPathWithTargetPlatformMoniker Remove="@(TargetPathWithTargetPlatformMoniker)" Condition="$([System.String]::Copy('%(NuGetPackageId)').Contains('System.Threading.Tasks.Extensions'))" />
+        </ItemGroup>
+    </Target>
+</Project>
