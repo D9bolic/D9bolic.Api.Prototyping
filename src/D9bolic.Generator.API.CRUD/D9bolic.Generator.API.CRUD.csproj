@@ -3,11 +3,11 @@
     <PropertyGroup>
         <TargetFramework>netstandard2.0</TargetFramework>
         <LangVersion>latest</LangVersion>
-        <!-- IDE0060 pre-dates the Scope hygiene sweep; suppress until Generator.API.CRUD is addressed separately -->
+        <!-- IDE0060 pre-dates the Scope hygiene sweep; suppress until API.Prototyping.CRUD is addressed separately -->
         <NoWarn>$(NoWarn);IDE0060</NoWarn>
         <IncludeBuildOutput>false</IncludeBuildOutput>
         <IncludeSymbols>false</IncludeSymbols>
-        <PackageId>D9bolic.Generator.API.CRUD</PackageId>
+        <PackageId>D9bolic.API.Prototyping.CRUD</PackageId>
         <Authors>D9bolic</Authors>
         <Description>Roslyn source generator that scaffolds CRUD APIs (entities, repositories, controllers and clients) from a declarative model definition.</Description>
         <Version>0.0.1</Version>

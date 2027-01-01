@@ -6,12 +6,12 @@
 
 Two Roslyn generators that remove the hand-written plumbing every small API would otherwise carry:
 
-- **`D9bolic.Generator.API.CRUD`** — put `[Table]` on an entity class and get repository, service, controller, DbContext factory and DI wiring generated for you.
+- **`D9bolic.API.Prototyping.CRUD`** — put `[Table]` on an entity class and get repository, service, controller, DbContext factory and DI wiring generated for you.
 - **`D9bolic.Generator.Configuration`** — declare a configuration interface whose members are annotated with source attributes (`[AppSetting]`, `[EnvironmentVariable]`, ...) and get a typed, validated settings class generated from appsettings / environment variables at build time.
 
 Part of the [D9bolic](https://github.com/D9bolic) suite. See [`../Api.Client/docs/Generator.md`](https://github.com/D9bolic/D9bolic.Api.Client/blob/main/docs/Generator.md) for the combined generator reference.
 
-## Generator.API.CRUD
+## API.Prototyping.CRUD
 
 Annotate an entity, get a full data-access + API slice:
 
