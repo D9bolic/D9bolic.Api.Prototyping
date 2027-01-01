@@ -10,7 +10,8 @@
         <PackageId>D9bolic.API.Prototyping.CRUD</PackageId>
         <Authors>D9bolic</Authors>
         <Description>Roslyn source generator that scaffolds CRUD APIs (entities, repositories, controllers and clients) from a declarative model definition.</Description>
-        <Version>0.0.1</Version>
+        <Version>0.0.2</Version>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
         <RepositoryUrl>https://github.com/D9bolic/D9bolic.Api.Prototyping.git</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
@@ -102,4 +103,9 @@
         <None Include="$(PKGNSwag_CodeGeneration_CSharp)\lib\netstandard2.0\NSwag.CodeGeneration.CSharp.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
         <None Include="$(PKGSystem_Text_Json)\lib\netstandard2.0\System.Text.Json.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
     </ItemGroup>
+
+    <ItemGroup>
+        <None Include="README.md" Pack="true" PackagePath="\" />
+    </ItemGroup>
+
 </Project>

@@ -13,7 +13,8 @@
         <PackageId>D9bolic.Generator.Configuration</PackageId>
         <Authors>D9bolic</Authors>
         <Description>Roslyn source generator that materialises configuration-driven scaffolding from a declarative configuration model.</Description>
-        <Version>0.0.1</Version>
+        <Version>0.0.2</Version>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
         <RepositoryUrl>https://github.com/D9bolic/D9bolic.Api.Prototyping.git</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
@@ -54,4 +55,8 @@
             <TfmSpecificPackageFile Include="$(OutputPath)\D9bolic.Generator.Configuration.dll" PackagePath="analyzers/dotnet/cs" Pack="true" Visible="false" />
         </ItemGroup>
     </Target>
+
+    <ItemGroup>
+        <None Include="README.md" Pack="true" PackagePath="\" />
+    </ItemGroup>
 </Project>
