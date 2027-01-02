@@ -8,12 +8,11 @@
              incremental-friendly, but correctness is unchanged after the IIncrementalGenerator
              rewrite. EnforceExtendedAnalyzerRules would flag Assembly.Load (RS1035), so leave it off. -->
         <NoWarn>$(NoWarn);RS1036;IDE0044</NoWarn>
-        <IncludeBuildOutput>false</IncludeBuildOutput>
         <IncludeSymbols>false</IncludeSymbols>
         <PackageId>D9bolic.Generator.Configuration</PackageId>
         <Authors>D9bolic</Authors>
         <Description>Roslyn source generator that materialises configuration-driven scaffolding from a declarative configuration model.</Description>
-        <Version>0.0.2</Version>
+        <Version>0.0.3</Version>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <RepositoryUrl>https://github.com/D9bolic/D9bolic.Api.Prototyping.git</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
@@ -21,7 +20,7 @@
         <PackageOutputPath>..\..\artifacts</PackageOutputPath>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);_AddAnalyzersToOutput</TargetsForTfmSpecificContentInPackage>
-        <PackageReleaseNotes>Initial release. Source generator materialising typed configuration classes from annotated interfaces bound to appsettings / environment variables.</PackageReleaseNotes>
+        <PackageReleaseNotes>Adds compile-time lib/ assets (attribute and model types) alongside the analyzer payload, so consumers referencing this package get full compile-time support without a ProjectReference. Source generator materialising typed configuration classes from annotated interfaces bound to appsettings / environment variables.</PackageReleaseNotes>
     </PropertyGroup>
 
     <ItemGroup>
